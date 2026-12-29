@@ -1,10 +1,10 @@
 <div align="center">
 
-# AGH-QUANT
+# VPS
 
 **波动率自适应的加密合约量化引擎** —— 杠杆随 ATR 反算、止损随杠杆伸缩、离场只留一条移动止损线，每一次买卖都留下可复盘的归因记录。
 
-[![CI](https://github.com/Gray2006/AGH-QUANT/actions/workflows/ci.yml/badge.svg)](https://github.com/Gray2006/AGH-QUANT/actions/workflows/ci.yml)
+[![CI](https://github.com/Gray2006/VPS/actions/workflows/ci.yml/badge.svg)](https://github.com/Gray2006/VPS/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-%3E%3D3.11-blue)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Status](https://img.shields.io/badge/status-research%20%2F%20not%20profitable-orange)](docs/performance.md)
@@ -108,8 +108,8 @@ instId ∈ trend_state   → trend
 ## 快速开始
 
 ```bash
-git clone https://github.com/Gray2006/AGH-QUANT.git
-cd AGH-QUANT
+git clone https://github.com/Gray2006/VPS.git
+cd VPS
 python -m venv .venv && . .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 

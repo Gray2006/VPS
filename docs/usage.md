@@ -3,8 +3,8 @@
 ## 安装
 
 ```bash
-git clone https://github.com/Gray2006/AGH-QUANT.git
-cd AGH-QUANT
+git clone https://github.com/Gray2006/VPS.git
+cd VPS
 python -m venv .venv && . .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 ```
