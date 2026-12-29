@@ -151,18 +151,13 @@ echo "$(( $(date +%s) + 86400 ))|manual pause" > /opt/quant/PAUSE_macro
 
 ## 复盘
 
+新审计只读取本地导出文件，不连接交易账户：
+
 ```bash
-python scripts/audit.py --days 30 --json out.json
+python scripts/audit.py --fills-file fills.json --contracts-file contracts.json --provenance-file order_sources.json --json out.json
 ```
 
-输出 `docs/performance.md` 里所有表格的原始数字。它会：
-
-- 按模块归因（macro / auto_short / bounce / trend / other）
-- 标注疑似人工单（`名义额 × 杠杆 > 账户能力`）
-- 计算换手率、费/毛利、盈亏比、需要胜率
-- 单独列出「剔除异常后的干净窗口」
-
-**归因这一步最重要。** 详细原因见 [lessons.md](lessons.md) 第 7、10、11、12 条。
+按明确的合约面值、货币单位及订单来源关联归因；来源缺失记为 unknown，不推断人工单。报告提供按模块、品种、UTC 周的净额、换手和集中度敏感性。详见 [OFFLINE_RESEARCH.md](OFFLINE_RESEARCH.md)。历史实盘报告保留原始文字，尚未按新方法复核。
 
 ## 测试
 
