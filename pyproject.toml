@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agh-quant"
+version = "0.1.0"
+description = "Volatility-adaptive crypto perpetual swap engine: ATR-derived leverage, single trailing-stop exit, auditable per-module attribution."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Gray2006" }]
+dependencies = [
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+quant-backtest = "quantlab.crypto.backtest:main"
+quant-autotune = "quantlab.crypto.autotune:main"
+
+[project.urls]
+Homepage = "https://github.com/Gray2006/AGH-QUANT"
+Issues = "https://github.com/Gray2006/AGH-QUANT/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+exclude = [".tmp", "data"]
+target-version = "py312"
+src = ["src", "tests", "examples", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "RUF"]
+# 这些规则全部指向「风格」而非「缺陷」，且命中的是**从生产环境原样导入**的代码。
+# 公开仓库的目的之一是忠实呈现真实跑过的代码，不是为了 linter 好看去改它 ——
+# 改生产代码只为过 lint 是拿运行风险换版面整洁。
+ignore = [
+    "RUF001",   # 字符串里有中文全角标点（本就是中文项目）
+    "RUF002",   # docstring 全角标点
+    "RUF003",   # 注释全角标点
+    "UP009",    # 多余的 -*- coding: utf-8 -*-（历史文件统一带）
+    "RUF100",   # 未使用的 noqa（原代码用得比较随意）
+    "SIM105",   # 建议用 contextlib.suppress 替代 try/except/pass
+    "SIM108",   # 建议用三元表达式
+    "SIM115",   # 建议用 with 打开长生命周期文件
+    "RUF046",   # int(round(x)) 多余
+    "RUF005",   # 建议用解包代替列表拼接
+    "E741",     # 变量名 l（OHLC 惯例写法）
+    "B033",     # set 里重复元素（无害，且是名单维护痕迹）
+    "UP015",    # open(..., "r") 多余模式参数
+    "UP031",    # 建议 f-string 替代 %格式（导入代码统一用 % 风格，中文对齐靠它）
+    "UP017",    # 建议 datetime.UTC 别名
+    "RUF022",   # __all__ 未排序（不影响行为）
+    "RUF034",   # useless if-else：三元两侧相同，无意义但结果正确
+    "SIM114",   # 建议合并 if 分支
+    "SIM905",   # 建议用列表字面量替代 split
+    "C420",     # 建议 dict.fromkeys
+    # B023：backtest._size 闭包引用循环变量 equity。
+    # 已核实无实际缺陷 —— equity 在每轮循环开头重新赋值，
+    # _size 在同一轮内被调用，不存在延迟绑定。保留原写法。
+    "B023",
+    # E501：config.py 里两条 A 股选股表达式的长字符串（128/143 字符）。
+    # 拆行会改变字符串内容，不适合为了过 lint 去动生产配置。
+    "E501",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# 测试里 GRAY_HOME 必须在 import 之前设，E402 不可避免
+"tests/*" = ["E402"]
+"examples/*" = ["E402"]

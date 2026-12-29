@@ -1,0 +1,67 @@
+# ---- 密钥与凭据（最高优先级，永不提交）----
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*secret*
+*credential*
+okx-key.txt
+apikey*
+wallet_key
+
+# ---- 运行时数据（含真实交易记录）----
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.jsonl
+crypto.db*
+
+# ---- 状态文件 ----
+PAUSE_*
+HALT
+RISK_OFF
+*.state.json
+*_state.json
+.lock_*
+
+# ---- 日志 ----
+*.log
+*.log.*.gz
+logs/
+
+# ---- 备份（本项目历史上产生过上百个 .bak）----
+*.bak
+*.bak.*
+*.bak-*
+*.orig
+*.rej
+*~
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+build/
+dist/
+.coverage
+htmlcov/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.tmp/
+
+# ---- 其他 ----
+*.tgz
+*.zip
