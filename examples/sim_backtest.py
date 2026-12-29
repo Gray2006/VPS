@@ -29,6 +29,9 @@ def make_bars(symbol: str, n: int = 200) -> list[dict]:
 
 
 def main() -> int:
+    # Redirected Windows console streams otherwise inherit legacy code pages.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     symbols = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "DOGEUSDT"]
     history = {s: make_bars(s) for s in symbols}
     as_of_ms = history["BTCUSDT"][-1]["t"] + 3_600_000

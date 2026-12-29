@@ -140,7 +140,7 @@ def test_cli_and_demo(tmp_path):
                              "--as-of-ms", str(T0+170*WIDTH)], cwd=ROOT, env={"PYTHONPATH": str(ROOT / "src")},
                             capture_output=True, text=True, check=True)
     assert json.loads(result.stdout)["schema"] == "vps.offline-replay/1"
-    demo = subprocess.run([sys.executable, str(ROOT/"examples/sim_backtest.py")], capture_output=True, text=True, check=True)
+    demo = subprocess.run([sys.executable, str(ROOT/"examples/sim_backtest.py")], capture_output=True, encoding="utf-8", check=True)
     assert "next_open" in demo.stdout and "合成数据" in demo.stdout
 
 
